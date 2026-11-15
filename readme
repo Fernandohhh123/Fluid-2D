@@ -1,0 +1,7 @@
+Este programa es un simulador de dinamica de fluidos 2D
+
+El codigo del programa se divideen 4 partes
+- Simulacion -> calculos
+- Render -> representacion de los calculos
+- Grid -> organizacion espacial
+- Configuracion -> Dimensiones y parametros
