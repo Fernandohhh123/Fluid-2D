@@ -58,12 +58,9 @@ void Renderer::draw_grid(sf::RenderWindow& window, const Grid& grid){
 
 float Renderer::calculate_grid_size(float height){
 
-    float percentage = 20;
+    float margin = 40;
 
-    percentage = percentage * height;
-    percentage = percentage / 100;
-
-    return height - percentage;
+    return height - margin;
 }
 
 //
