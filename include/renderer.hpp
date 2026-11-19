@@ -27,6 +27,7 @@ public:
     void draw_grid_area(sf::RenderWindow& window);
     void set_area_position(sf::Vector2f position);
     void set_area_margin(float margin);
+    void draw_cell(sf::RenderWindow& window, sf::Vector2f position, float cell_size);
 };
 
 #endif //_RENDERER_HPP_
