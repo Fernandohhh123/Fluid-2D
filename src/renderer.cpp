@@ -11,18 +11,17 @@ Renderer::Renderer() {
 void Renderer::draw_grid(sf::RenderWindow& window, const Grid& grid){
 	sf::Vector2u w_size = window.getSize();
 
-	float grid_size = calculate_grid_size(static_cast<float>(w_size.y));
+	float area_size = calculate_area_size(static_cast<float>(w_size.y));
 
 	//calculando el tamanno de cada celda
-	float cell_size = calculate_cell_size(grid_size, grid);
+	float cell_size = calculate_cell_size(area_size, grid);
 
-	float origen = 1;
-
-	float offset_x = origen;
-	float offset_y = origen;
+	float offset_x = render_area_position.x;
+	float offset_y = render_area_position.y;
 
 	for(int i = 1; i <= grid.get_rows(); i++){
 		for(int j = 1; j <= grid.get_columns(); j++){
+
 			// Arreglo para cada linea de la celda
 			sf::Vertex cell_line[] = {
 				// Linea suerior
@@ -48,7 +47,7 @@ void Renderer::draw_grid(sf::RenderWindow& window, const Grid& grid){
 
 		} //for
 
-		offset_x = origen;
+		offset_x = render_area_position.x;
 		offset_y = offset_y + cell_size;
 	
 	} // for
@@ -56,11 +55,11 @@ void Renderer::draw_grid(sf::RenderWindow& window, const Grid& grid){
 
 //
 
-float Renderer::calculate_grid_size(float height){
+float Renderer::calculate_area_size(float height){
 
-    float margin = 40;
+	float total_margin = render_area_margin * 2;
 
-    return height - margin;
+    return height - total_margin;
 }
 
 //
@@ -74,12 +73,21 @@ void Renderer::draw_grid_area(sf::RenderWindow& window){
 	
 	sf::Vector2u w_size = window.getSize();
 
-	float window_height = calculate_grid_size(static_cast<float>(w_size.y));
+	float window_height = calculate_area_size(static_cast<float>(w_size.y));
 	
 	sf::RectangleShape grid_area (sf::Vector2f(window_height, window_height));
 	
-	grid_area.setPosition(sf::Vector2f(0.f, 0.f));
-	grid_area.setFillColor(sf::Color::Green);
+	grid_area.setPosition(render_area_position);
+	grid_area.setFillColor(sf::Color::Blue);
 
 	window.draw(grid_area);
 }
+
+void Renderer::set_area_position(sf::Vector2f position){
+	render_area_position = position;
+}
+
+void Renderer::set_area_margin(float margin){
+	render_area_margin = margin;
+}
+
