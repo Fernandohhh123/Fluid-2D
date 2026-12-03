@@ -9,8 +9,7 @@
 */
 class Grid{
 private:
-	unsigned int rows;
-	unsigned int columns;
+	unsigned int size;
 
 	/* Vector para almacenar las celdas de la malla */
 	std::vector<Cell> cells;
@@ -20,10 +19,9 @@ private:
 	std::size_t get_index (unsigned int row, unsigned int column) const;
 
 public:
-	Grid(unsigned int rows, unsigned int columns);
+	Grid(unsigned int size);
 
-	unsigned int get_rows() const;
-	unsigned int get_columns() const;
+	unsigned int get_size() const;
 
 	/* Metodo para modificar datos de una celda */
 	Cell& get_cell(unsigned int rows, unsigned int columns);

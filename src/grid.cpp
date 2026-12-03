@@ -4,19 +4,14 @@
 
 #include "../include/grid.hpp"
 
-Grid::Grid(unsigned int rows, unsigned int columns) : 
-			rows (rows),
-			columns (columns),
-			cells (rows * columns){
+Grid::Grid(unsigned int size) : 
+			size (size),
+			cells (size * size){
 
 }
 
-unsigned int Grid::get_rows() const {
-	return rows;
-}
-
-unsigned int Grid::get_columns() const {
-	return columns;
+unsigned int Grid::get_size() const {
+	return size;
 }
 
 /* Metodo para modificar datos de una celda */
@@ -30,12 +25,12 @@ const Cell& Grid::get_cell(unsigned int row, unsigned int column) const {
 }
 
 std::size_t Grid::get_index (unsigned int row, unsigned int column) const {
-	if ((row >= rows) || (column >= columns)){
+	if ((row >= size) || (column >= size)){
 		throw std::out_of_range("Indice de malla (Grid) fuera de rango");
 	}
 
 	std::size_t index = row;
-	index = index * columns;
+	index = index * size;
 	index = index + column;
 	return index;
 }
