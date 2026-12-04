@@ -6,31 +6,47 @@
 
 Grid::Grid(unsigned int size) : 
 			size (size),
-			cells (size * size){
+			u (size*size),
+			v (size*size),
+			p (size*size){
 
 }
+
+int Grid::index(int x, int y) const {
+	int index = y * size;
+	return index + x;
+}
+
+//- - - - - - - - - - - - - - - - 
+
+float& Grid::U(int x, int y){
+	return u[index(x, y)]; 
+}
+
+float& Grid::V(int x, int y){
+	return v[index(x, y)];
+}
+
+float& Grid::P(int x, int y){
+	return p[index(x, y)];
+}
+
+//----------
+
+const float& Grid::U(int x, int y)const {
+	return u[index(x, y)]; 
+}
+
+const float& Grid::V(int x, int y)const {
+	return v[index(x, y)];
+}
+
+const float& Grid::P(int x, int y)const {
+	return p[index(x, y)];
+}
+
+//- - - - - - - - - - - - - - - - - - 
 
 unsigned int Grid::get_size() const {
 	return size;
-}
-
-/* Metodo para modificar datos de una celda */
-Cell& Grid::get_cell(unsigned int row, unsigned int column){
-	return cells.at(get_index(row, column));
-}
-
-/* Metodo para consultar datos de una celda */
-const Cell& Grid::get_cell(unsigned int row, unsigned int column) const {
-	return cells.at(get_index(row, column));
-}
-
-std::size_t Grid::get_index (unsigned int row, unsigned int column) const {
-	if ((row >= size) || (column >= size)){
-		throw std::out_of_range("Indice de malla (Grid) fuera de rango");
-	}
-
-	std::size_t index = row;
-	index = index * size;
-	index = index + column;
-	return index;
 }

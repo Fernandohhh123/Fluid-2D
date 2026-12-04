@@ -10,23 +10,22 @@
 class Grid{
 private:
 	unsigned int size;
-
-	/* Vector para almacenar las celdas de la malla */
-	std::vector<Cell> cells;
-
-	/* Metodo privado para hacer la conversion de la coordenada de una celda
-	    al indice del vector donde se almacena */
-	std::size_t get_index (unsigned int row, unsigned int column) const;
-
+	
 public:
-	Grid(unsigned int size);
+	// u = velocidad X, v = y, p = presion
+	int index(int x, int y) const;
+
+	std::vector<float> u, v, p;
+	float& U(int x, int y);
+	float& V(int x, int y);
+	float& P(int x, int y);
+
+	const float& U(int x, int y)const;
+	const float& V(int x, int y)const;
+	const float& P(int x, int y)const;
+
+	explicit Grid(unsigned int size);
 
 	unsigned int get_size() const;
-
-	/* Metodo para modificar datos de una celda */
-	Cell& get_cell(unsigned int rows, unsigned int columns);
-
-	/* Metodo para consultar datos de una celda*/
-	const Cell& get_cell(unsigned int rows, unsigned int columns) const;
 };
 
