@@ -15,8 +15,11 @@ $(TARGET): $(OBJ)
 
 # Compilacion nativa al cpu
 native: $(TARGET)
-
 native: CXXFLAGS := -Wall -Wextra -O3 -march=native -mtune=native
+
+# opciones de depuracion
+debug: $(TARGET)
+debug: CXXFLAGS := -Wall -Wextra -g
 
 # Regla de compilacion
 obj/%.o: src/%.cpp
