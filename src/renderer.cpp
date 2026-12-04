@@ -34,7 +34,7 @@ void Renderer::draw_grid(sf::RenderWindow& window, const Grid& grid){
 	}
 
 	position = render_area_position;
-	// Lineas horizontales
+	// Lineas verticales
 	for(int i = 0; i <= grid_rows; i++){
 		sf::Vertex vertices [] = {
 			// x, y
