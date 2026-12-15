@@ -1,4 +1,5 @@
-Este programa es un simulador de dinamica de fluidos 2D
+Este programa es un simulador de dinamica de fluidos en 2D
+O también es un simulador de flujo de aire en 2D
 
 El codigo del programa se divideen 4 partes
 - Simulacion -> calculos
