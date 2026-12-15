@@ -10,34 +10,47 @@
 Renderer::Renderer(sf::RenderWindow &window,
 					sf::Vector2f position,
 					float margin,
-					int grid_size):
-					render_area_margin(margin * 2),
+					unsigned int grid_size_x,
+					unsigned int grid_size_y) :
+					px_render_area_margin(margin * 2),
 					render_area_position(position),
-					ver_arr(sf::Quads, grid_size*grid_size*4)
-					{
-	sf::Vector2u w_size = window.getSize();
-	render_area_size = w_size.y - render_area_margin;
-	px_cell_size = render_area_size / static_cast<float>(grid_size);
+					ver_arr(sf::Quads, grid_size_x*grid_size_y*4)
 
-	setup_cells_position(grid_size);
-}
+					{
+
+	sf::Vector2u w_size = window.getSize();
+
+	// Calculamos el tamaño de la malla en Y
+	px_render_area_size.y = w_size.y - px_render_area_margin;
+
+	// Calculamos el tamaño de las celdas a partir de Y
+	px_cell_size = px_render_area_size.y / static_cast<float>(grid_size_y);
+
+	// Calculamos el tamaño en pixeles de la malla en X a partir de la cantidad
+	//  de celdas (no pixeles) que ocupa el eje X
+	px_render_area_size.x = px_cell_size * grid_size_x;
+
+	setup_cells_position(grid_size_x, grid_size_y);
+
+} // Constructor de Renderer
 
 // - - - - - - - - - - - -
 
 void Renderer::draw_grid(sf::RenderWindow& window, const Grid& grid){
-	sf::Vector2u w_size = window.getSize();
-
-	float grid_size = render_area_size; 	
-
-	float offset = grid_size / static_cast<float>(grid.get_size());
+	
+	float px_grid_size_y = px_render_area_size.y;
+	float px_grid_size_x = px_render_area_size.x;
+	
+	// El tamaño de las celdas se calcula con el tamaño de la malla (en pixeles) en Y
+	float offset = px_grid_size_y / static_cast<float>(grid.get_size_y());
 	sf::Vector2f position = render_area_position;
 
-	// Lineas horizontales
-	for(int i = 0; i <= grid.get_size(); i++){
+	// Lineas horizontales (eje Y)
+	for(unsigned int i = 0; i <= grid.get_size_y(); i++){
 		sf::Vertex vertices [] = {
 			// x, y
 			sf::Vertex(sf::Vector2f(render_area_position.x, position.y), sf::Color::White),
-			sf::Vertex(sf::Vector2f(render_area_position.x + grid_size, position.y), sf::Color::White)
+			sf::Vertex(sf::Vector2f(render_area_position.x + px_grid_size_x, position.y), sf::Color::White)
 		};
 	
 		window.draw(vertices, 2, sf::Lines);
@@ -45,34 +58,19 @@ void Renderer::draw_grid(sf::RenderWindow& window, const Grid& grid){
 	}
 
 	position = render_area_position;
-	// Lineas verticales
-	for(int i = 0; i <= grid.get_size(); i++){
+	// Lineas verticales (eje X)
+	for(unsigned int i = 0; i <= grid.get_size_x(); i++){
 		sf::Vertex vertices [] = {
 			// x, y
 			sf::Vertex(sf::Vector2f(position.x, render_area_position.y), sf::Color::White),
-			sf::Vertex(sf::Vector2f(position.x, render_area_position.y + grid_size), sf::Color::White)
+			sf::Vertex(sf::Vector2f(position.x, render_area_position.y + px_grid_size_y), sf::Color::White)
 		};
 	
 		window.draw(vertices, 2, sf::Lines);
 		position.x += offset;
 	}
 
-	
 } // draw_grid
-
-// - - - - - - - - - - - -
-
-float Renderer::calculate_area_size(float height){
-
-	float total_margin = render_area_margin * 2;
-
-    return height - total_margin;
-}
-
-// - - - - - - - - - - - -
-void Renderer::set_grid_margin(float _margin_){
-	render_area_margin = _margin_;
-}
 
 //------------------------
 
@@ -102,45 +100,53 @@ void Renderer::draw_cell(sf::RenderWindow& window, sf::Vector2f position, float 
 }
 
 void Renderer::set_grid_position(sf::Vector2f position){
-	render_area_position = position;	
+	render_area_position = position;
 }
 
 //- - - - - - - - - - - - - - - - - - - - - - - -
 
 void Renderer::update(const Grid& grid){
 	// Tamaño de la cuadricula
-	int g_size = grid.get_size();
+	int g_t_size = grid.get_total_size();
 
-	for (int i = 0; i < grid.get_size() * grid.get_size(); i++){
+	// Resaltando la celocidad del aire
+	for (int i = 0; i < g_t_size; i++){
 		float value = std::min(std::max(grid.u[i], 0.0f), 1.0f);
 		uint8_t c = static_cast<uint8_t>(value * 255);
 
-		sf::Color color(c, c, 200);
+		sf::Color color(0,0,0);
 		sf::Vertex* cuadrado = &ver_arr[i * 4];
 		cuadrado[0].color = cuadrado[1].color = cuadrado[2].color = cuadrado[3].color = color;
+	}
+
+	// Resaltando la densidad (density)
+	for (int i = 0; i < g_t_size; i++){
+		float value = std::min(std::max(grid.density[i], 0.0f), 1.0f);
+		uint8_t c = static_cast<uint8_t>(value * 255);
+
+		if(c > 0){
+			sf::Color color(c, 0, 0);
+			sf::Vertex* cuadrado = &ver_arr[i * 4];
+			cuadrado[0].color = cuadrado[1].color = cuadrado[2].color = cuadrado[3].color = color;
+		}
 	}
 }
 
 //-- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- -
 
-void Renderer::draw_field (sf::RenderWindow& window, const Grid& grid){
-	// conocer la posicion de la malla
-	// conocer el tamaño de cada celda
-	// dibujar las celdas segun la informacion que actualizo renderer en update
-
+void Renderer::draw_field (sf::RenderWindow& window){
 	window.draw(ver_arr);
-	
 } //draw_field
 
 //-- -- -- -- -- -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - - - -
 
-void Renderer::setup_cells_position(int grid_size){
+void Renderer::setup_cells_position(unsigned int grid_size_x, unsigned int grid_size_y) {
 
 	sf::Vector2f offset = render_area_position;
 
-	int counter = 0;
+	unsigned int counter = 0;
 
-	for(int i = 0; i < grid_size * grid_size; i++){
+	for(unsigned int i = 0; i < grid_size_x * grid_size_y; i++){
 		sf::Vertex* esquinas = &ver_arr[i*4];
 		esquinas[0].position = sf::Vector2f(offset.x, offset.y);
 		esquinas[1].position = sf::Vector2f(offset.x + px_cell_size, offset.y);
@@ -149,7 +155,7 @@ void Renderer::setup_cells_position(int grid_size){
 
 		++counter;
 
-		if(counter >= grid_size){
+		if(counter >= grid_size_x){
 			offset.x = render_area_position.x;
 			offset.y += px_cell_size;
 			counter = 0;
@@ -157,4 +163,8 @@ void Renderer::setup_cells_position(int grid_size){
 			offset.x += px_cell_size;
 		}
 	}
+}
+
+void draw_layout (sf::RenderWindow &window){
+
 }

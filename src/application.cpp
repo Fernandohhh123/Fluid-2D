@@ -4,6 +4,7 @@
 #include <SFML/System/Clock.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/Window/Mouse.hpp>
+#include <SFML/Window/Event.hpp>
 
 #include "../include/grid.hpp"
 #include "../include/renderer.hpp"
@@ -15,32 +16,53 @@ void main_loop(sf::RenderWindow& window){
 
 	sf::Clock clock;
 
-	// Preparacion	
-	Grid grid(64);
 
+	// Preparacion	
+	Grid grid(80, 64);
+
+#ifdef _DEBUG_
+	std::cout << "Celdas en X: " << grid.get_size_x() << "\n";
+	std::cout << "Celdas en Y: " << grid.get_size_y() << "\n";
+	std::cout << "Total de celdas: " << grid.get_total_size() << "\n";
+#endif // _DEBUG_
 
 	// ponemos u = 1 en todas las celdas	
-	for (int i = 0; i < grid.get_size()*grid.get_size(); i++){
-		grid.u.at(i) = (1.f);
+	for (unsigned int i = 0; i < grid.get_total_size(); i++){
+		grid.u.at(i) = (1.0f);
 	}
 
-
+	// ponemos v 	
+	for (unsigned int i = 0; i < grid.get_total_size(); i++){
+		grid.v.at(i) = (0.4f);
+	}
 
 	// hacemos un cuadrado de 5x5 con d = 1
-	int x0 = 5; // columna
-	int y0 = 30; // fila
-	for (int i = y0; i < y0 + 5; i++){
-		for (int j = x0; j < x0 + 5; j++){
-			grid.Density(j, i) = 1.0f;
+	int x0 = 1; // columna
+	int y0 = 1; // fila
+	for (int i = y0; i < y0 + 1; i++){
+		for (int j = x0; j < x0 + 1; j++){
+			grid.Density(j, i) = 2.0f;
 		}
 	}
 
+	Renderer renderer(window,
+					  sf::Vector2f(10.0f, 10.0f),
+					  40.f,
+					  grid.get_size_x(),
+					  grid.get_size_y());
 
-	Renderer renderer(window, sf::Vector2f(10.0f, 10.0f), 20.f, grid.get_size());
+	//- ----------------------------------------------------
+
+#ifdef _DEBUG_
+	std::cout << "Entrando al main loop..." << "\n";
+#endif // _DEBUG_
 
 	// main loop
 	while(window.isOpen()){
 
+		//---------
+
+		// _______/ Procesador de eventos \_______
 		sf::Event event;
 		while(window.pollEvent(event)){
 			if(event.type == sf::Event::Closed){
@@ -48,6 +70,23 @@ void main_loop(sf::RenderWindow& window){
 			}
 		}
 
+		// -------------------------------------------
+
+		// ________/ Posible Procesamiento del mouse \________
+
+		//----------------------------------------------------
+
+		// ________/ Procesamiento del teclado \________
+
+		// Para cerrar el programa con ctl + q
+		if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Q)) &&
+			 sf::Keyboard::isKeyPressed(sf::Keyboard::LControl)){
+			window.close();
+		}
+
+		//______________________________________________
+		
+		//---------
 
 		// obteniendo delta time (dt)
 		sf::Time time1 = clock.getElapsedTime();
@@ -55,6 +94,9 @@ void main_loop(sf::RenderWindow& window){
 		//std::cout << "Tiempo: " << dt << std::endl;
 		clock.restart();
 
+		//---------
+
+		// Calculamos los nuevos valores
 
 		// Calculamos la adveccion
 		solver::advection(grid, dt);
@@ -63,12 +105,17 @@ void main_loop(sf::RenderWindow& window){
 		//  en pantalla
 		renderer.update(grid);
 
-		window.clear();
 
-		renderer.draw_field(window, grid);
+		// Renderizamos las cosas
+		window.clear(); //Limpiamos la pantalla
+
+		// Ponemos en orden las cosas que queremos dibujas
+		renderer.draw_field(window);
 		//renderer.draw_grid(window, grid);
 
+		// Mostramos las cosas en pantalla
 		window.display();
-	}
 
-}
+	} // while
+
+} // main_loop

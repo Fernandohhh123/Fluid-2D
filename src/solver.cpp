@@ -1,27 +1,32 @@
 #include <vector>
 #include <algorithm>
 
+#ifdef _DEGUB_
+#include <iostream>
+#endif // _DEGUB_
+
 #include "../include/solver.hpp"
 
 // Formula semi-lagraniana:
 //  d(x, y) = d0( x - u·dt , y - v·dt )
 void solver::advection(Grid &grid, float delta_time){
-	
+
 	// declaramos una copia vieja del arreglo
 	std::vector<float> density0 = grid.density;
 
-	int g_size = grid.get_size();
+	int g_size_x = grid.get_size_x();
+	int g_size_y = grid.get_size_y();
 
-	for (int y = 0; y < g_size; y++){
-		for (int x = 0; x < g_size; x++){
+	for (int y = 0; y < g_size_y; y++){
+		for (int x = 0; x < g_size_x; x++){
 
 			// Puntos de origen de la celda
 			float p_origen_x = x - (grid.U(x, y) * delta_time);
 			float p_origen_y = y - (grid.V(x, y) * delta_time);
 
 			// Proteccion para no salirse de la malla
-			p_origen_x = std::max(0.0f, std::min(p_origen_x, g_size - 1.001f));
-			p_origen_y = std::max(0.0f, std::min(p_origen_y, g_size - 1.001f));
+			p_origen_x = std::max(0.0f, std::min(p_origen_x, g_size_x - 1.001f));
+			p_origen_y = std::max(0.0f, std::min(p_origen_y, g_size_y - 1.001f));
 
 			// celdas que rodean mi punto
 			int x_left = static_cast<int>(p_origen_x);
