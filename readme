@@ -5,3 +5,16 @@ El codigo del programa se divideen 4 partes
 - Render -> representacion de los calculos
 - Grid -> organizacion espacial
 - Configuracion -> Dimensiones y parametros
+
+*** Como compilar ***
+- Este programa se compila con g++
+- Este programa usa la libreria SFML 2.6.2
+- Para compila el programa solo usa el makefile
+	$ make
+- El archivo makefile tiene mas opciones de compilacion
+	$ make native
+	- Esta opcion es para compilar con la bandera -03 de g++,
+	   tambien toma la isa del cpu para una mayor uptimizacion (-march=native -mtune=native)
+
+	$ make degub
+	- Estaopcion es para depurar el programa
