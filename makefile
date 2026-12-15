@@ -19,7 +19,7 @@ native: CXXFLAGS := -Wall -Wextra -O3 -march=native -mtune=native
 
 # opciones de depuracion
 debug: $(TARGET)
-debug: CXXFLAGS := -Wall -Wextra -g
+debug: CXXFLAGS := -Wall -Wextra -g -D_DEBUG_
 
 # Regla de compilacion
 obj/%.o: src/%.cpp
