@@ -11,14 +11,7 @@
 #include "../include/application.hpp"
 #include "../include/solver.hpp"
 
-void main_loop(sf::RenderWindow& window){
-
-
-	sf::Clock clock;
-
-
-	// Preparacion	
-	Grid grid(120, 100);
+void setup_simulation(Grid &grid){
 
 #ifdef _DEBUG_
 	std::cout << "Celdas en X: " << grid.get_size_x() << "\n";
@@ -28,12 +21,16 @@ void main_loop(sf::RenderWindow& window){
 
 	// ponemos u = 1 en todas las celdas	
 	for (unsigned int i = 0; i < grid.get_total_size(); i++){
-		grid.u.at(i) = (3.0f);
+		grid.u.at(i) = (30.0f);
 	}
 
 	// ponemos v 	
 	for (unsigned int i = 0; i < grid.get_total_size(); i++){
-		grid.v.at(i) = (0.4f);
+		grid.v.at(i) = (3.0f);
+	}
+
+	for (unsigned int i = 0; i < grid.get_total_size(); i++){
+		grid.density.at(i) = (0.0f);
 	}
 
 	// hacemos un cuadrado de 5x5 con d = 1
@@ -44,6 +41,18 @@ void main_loop(sf::RenderWindow& window){
 			grid.Density(j, i) = 2.0f;
 		}
 	}
+}
+
+void main_loop(sf::RenderWindow& window){
+
+
+	sf::Clock clock;
+
+
+	// Preparacion	
+	Grid grid(230, 180);
+
+	setup_simulation(grid);
 
 	Renderer renderer(window,
 					  sf::Vector2f(10.0f, 10.0f),
@@ -82,6 +91,8 @@ void main_loop(sf::RenderWindow& window){
 		if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Q)) &&
 			 sf::Keyboard::isKeyPressed(sf::Keyboard::LControl)){
 			window.close();
+		} else if(sf::Keyboard::isKeyPressed(sf::Keyboard::R)){
+			setup_simulation(grid);
 		}
 
 		//______________________________________________
@@ -107,12 +118,12 @@ void main_loop(sf::RenderWindow& window){
 
 
 		// Renderizamos las cosas
-		window.clear(); //Limpiamos la pantalla
+		window.clear(sf::Color (30,30,50)); //Limpiamos la pantalla
 
 		// Ponemos en orden las cosas que queremos dibujas
 		renderer.draw_field(window);
 		//renderer.draw_grid(window, grid);
-		renderer.draw_layout(window);
+		//renderer.draw_layout(window);
 
 		// Mostramos las cosas en pantalla
 		window.display();

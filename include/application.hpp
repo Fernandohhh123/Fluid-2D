@@ -4,5 +4,6 @@
 #include <SFML/Graphics.hpp>
 
 void main_loop(sf::RenderWindow& window);
+void setup_simulation(Grid &grid);
 
 #endif // _APPLICATION_HPP_
