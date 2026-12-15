@@ -18,7 +18,7 @@ void main_loop(sf::RenderWindow& window){
 
 
 	// Preparacion	
-	Grid grid(80, 64);
+	Grid grid(120, 100);
 
 #ifdef _DEBUG_
 	std::cout << "Celdas en X: " << grid.get_size_x() << "\n";
@@ -28,7 +28,7 @@ void main_loop(sf::RenderWindow& window){
 
 	// ponemos u = 1 en todas las celdas	
 	for (unsigned int i = 0; i < grid.get_total_size(); i++){
-		grid.u.at(i) = (1.0f);
+		grid.u.at(i) = (3.0f);
 	}
 
 	// ponemos v 	
@@ -39,8 +39,8 @@ void main_loop(sf::RenderWindow& window){
 	// hacemos un cuadrado de 5x5 con d = 1
 	int x0 = 1; // columna
 	int y0 = 1; // fila
-	for (int i = y0; i < y0 + 1; i++){
-		for (int j = x0; j < x0 + 1; j++){
+	for (int i = y0; i < y0 + 5; i++){
+		for (int j = x0; j < x0 + 5; j++){
 			grid.Density(j, i) = 2.0f;
 		}
 	}
@@ -112,6 +112,7 @@ void main_loop(sf::RenderWindow& window){
 		// Ponemos en orden las cosas que queremos dibujas
 		renderer.draw_field(window);
 		//renderer.draw_grid(window, grid);
+		renderer.draw_layout(window);
 
 		// Mostramos las cosas en pantalla
 		window.display();

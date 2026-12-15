@@ -165,6 +165,41 @@ void Renderer::setup_cells_position(unsigned int grid_size_x, unsigned int grid_
 	}
 }
 
-void draw_layout (sf::RenderWindow &window){
+void Renderer::draw_layout (sf::RenderWindow &window){
+	sf::Vertex esquinas[] = {
 
+		// linea superior
+		sf::Vertex(sf::Vector2f(render_area_position.x,
+			render_area_position.y),
+			sf::Color::White),
+		sf::Vertex(sf::Vector2f(render_area_position.x + px_render_area_size.x,
+			render_area_position.y),
+			sf::Color::White),
+
+		// Linea derecha
+		sf::Vertex(sf::Vector2f(render_area_position.x + px_render_area_size.x,
+			render_area_position.y),
+			sf::Color::White),
+		sf::Vertex(sf::Vector2f(render_area_position.x + px_render_area_size.x,
+			render_area_position.y + px_render_area_size.y),
+			sf::Color::White),
+
+		// linea inferior
+		sf::Vertex(sf::Vector2f(render_area_position.x + px_render_area_size.x,
+			render_area_position.y + px_render_area_size.y),
+			sf::Color::White),
+		sf::Vertex(sf::Vector2f(render_area_position.x,
+			render_area_position.y + px_render_area_size.y),
+			sf::Color::White),
+
+		// linea izquierda
+		sf::Vertex(sf::Vector2f(render_area_position.x,
+			render_area_position.y + px_render_area_size.y),
+			sf::Color::White),
+		sf::Vertex(sf::Vector2f(render_area_position.x,
+			render_area_position.y),
+			sf::Color::White)
+	};
+
+	window.draw(esquinas, 8, sf::Lines);
 }
